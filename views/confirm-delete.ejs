@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Product | Confirmation</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/webp" href="/Logo.webp">
+
+    <!-- External CSS Libraries -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --danger-color: #dc3545;
+            --light-bg: #f8f9fa;
+            --text-color: #333;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .confirmation-card {
+            max-width: 500px;
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .confirmation-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header {
+            background-color: var(--danger-color);
+            color: white;
+            border-radius: 15px 15px 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .card-header i {
+            font-size: 1.5rem;
+        }
+
+        .btn-danger {
+            background-color: var(--danger-color);
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-danger:hover {
+            background-color: #c82333;
+            transform: scale(1.05);
+        }
+
+        .btn-secondary {
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            transform: scale(1.05);
+        }
+
+        .form-check-input:checked {
+            background-color: var(--danger-color);
+            border-color: var(--danger-color);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card confirmation-card">
+                    <div class="card-header">
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+                        <h4 class="mb-0">Confirm Product Deletion</h4>
+                    </div>
+                    <div class="card-body text-center">
+                        <p class="lead mb-4">
+                            Are you absolutely sure you want to delete this product?
+                        </p>
+
+                        <form id="deleteForm" action="<%= productId %>" method="POST">
+                            <input type="hidden" name="productId" id="productId" value="<%= productId %>">
+                            <input type="hidden" name="_method" value="DELETE">
+
+                            <div class="d-flex justify-content-center mb-4">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="confirmCheck"
+                                        name="confirmCheck" required>
+                                    <label class="form-check-label" for="confirmCheck">
+                                        I understand this action cannot be undone
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-center gap-3">
+                                <button type="submit" class="btn btn-danger">
+                                    <i class="bi bi-trash me-2"></i>Delete Product
+                                </button>
+                                <a href="/owners/products" class="btn btn-secondary">
+                                    <i class="bi bi-x-circle me-2"></i>Cancel
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Client-side Validation Script -->
+    <!-- <script>
+        try {
+            const response = await fetch(`/products/deleteproduct/${productId}`, {
+                method: 'DELETE',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ productId: productId }),
+            });
+
+            if (response.ok) {
+                window.location.href = '/owners/products';
+            } else {
+                throw new Error('Deletion failed');
+            }
+        } catch (error) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Deletion Error',
+                text: 'An error occurred. Please try again.',
+                confirmButtonColor: '#dc3545'
+            });
+        }
+        });
+    </script> -->
+
+    <!-- External Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</body>
+
+</html>
